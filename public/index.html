@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AIresizer – Free AI-powered image resizing tool for government and job application forms. Paste your form specs, upload your photo, and download a perfectly resized image instantly." />
+  <meta name="keywords" content="image resizer, government form photo, passport photo resize, document resize, AI image resize, free photo resizer" />
+  <meta name="author" content="AIresizer" />
+  <meta property="og:title" content="AIresizer – Smart Image Resizer for Official Forms" />
+  <meta property="og:description" content="Paste your government form photo specs and upload your image. AI does the rest – free, instant, no login." />
+  <meta property="og:type" content="website" />
+  <title>AIresizer – AI-Powered Image Resizer for Official Forms</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- pdf-lib CDN for PDF export -->
+  <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+  <!-- Prevent flash of wrong theme -->
+  <script>
+    (function() {
+      const saved = localStorage.getItem('airesizer-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- ══════════════════════════════════════
+       BACKGROUND MESH
+  ══════════════════════════════════════ -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="mesh-orb mesh-orb--1"></div>
+    <div class="mesh-orb mesh-orb--2"></div>
+    <div class="mesh-orb mesh-orb--3"></div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       HEADER
+  ══════════════════════════════════════ -->
+  <header class="header" role="banner">
+    <div class="header__inner">
+      <div class="logo" aria-label="AIresizer Home">
+        <div class="logo__icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="10" height="10" rx="2" fill="url(#g1)"/>
+            <rect x="16" y="2" width="10" height="10" rx="2" fill="url(#g2)" opacity="0.7"/>
+            <rect x="2" y="16" width="10" height="10" rx="2" fill="url(#g3)" opacity="0.7"/>
+            <rect x="16" y="16" width="10" height="10" rx="2" fill="url(#g1)" opacity="0.4"/>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#a78bfa"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+              <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f472b6"/>
+                <stop offset="100%" stop-color="#db2777"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo__text">AI<span class="logo__accent">resizer</span></span>
+      </div>
+      <div class="header__badge">
+        <span class="badge badge--free">✦ 100% Free</span>
+        <span class="badge badge--noLogin">No Login Required</span>
+        <a href="/about.html" class="badge badge--noLogin" style="text-decoration:none; cursor:pointer;">About</a>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle dark and light mode"
+          title="Toggle theme"
+        >
+          <div class="theme-toggle__thumb">
+            <span class="theme-toggle__icon-moon" aria-hidden="true">🌙</span>
+            <span class="theme-toggle__icon-sun"  aria-hidden="true">☀️</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════
+       HERO SECTION
+  ══════════════════════════════════════ -->
+  <main class="main" id="main-content">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__tag">
+        <span class="tag-dot" aria-hidden="true"></span>
+        Powered by Google Gemini AI
+      </div>
+      <h1 class="hero__title" id="hero-title">
+        Resize Any Photo for<br/>
+        <span class="gradient-text">Official Applications</span>
+      </h1>
+      <p class="hero__subtitle">
+        Paste the photo specification from any government or job portal.<br class="br-desktop"/>
+        Upload your photo. Get a perfectly sized image in seconds — <strong>free & instant.</strong>
+      </p>
+    </section>
+
+    <!-- ══════════════════════════════════════
+         WARNING BANNER (hidden by default)
+    ══════════════════════════════════════ -->
+    <div class="warning-banner" id="warningBanner" role="alert" aria-live="polite" aria-hidden="true">
+      <div class="warning-banner__inner">
+        <span class="warning-banner__icon" aria-hidden="true">⚠️</span>
+        <span class="warning-banner__text" id="warningText">You have not pasted the correct instructions. Please paste valid form instructions properly.</span>
+        <button class="warning-banner__close" id="closeBanner" aria-label="Dismiss warning">✕</button>
+      </div>
+    </div>
+
+    <!-- ══════════════════════════════════════
+         MAIN CARD
+    ══════════════════════════════════════ -->
+    <div class="card" role="region" aria-label="Image resize tool">
+
+      <!-- STEP 1: Paste Instructions -->
+      <div class="step">
+        <div class="step__label">
+          <span class="step__num" aria-hidden="true">1</span>
+          <span>Paste Official Photo Instructions</span>
+        </div>
+        <div class="textarea-wrapper">
+          <textarea
+            id="specText"
+            class="spec-textarea"
+            placeholder="Paste the official photo/document specifications here…&#10;&#10;Example: &quot;Photo must be 35mm × 45mm, maximum file size 50KB, JPEG format&quot;&#10;&#10;The AI will automatically extract the required dimensions, size, and format."
+            rows="6"
+            aria-label="Paste official form photo specifications"
+            spellcheck="false"
+          ></textarea>
+          <div class="textarea-hint" aria-hidden="true">
+            <span class="hint-icon">🤖</span>
+            <span>AI will intelligently extract all specs</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- STEP 2: Document Type -->
+      <div class="step">
+        <div class="step__label">
+          <span class="step__num" aria-hidden="true">2</span>
+          <span>What Are You Uploading?</span>
+        </div>
+        <div class="doctype-grid" role="radiogroup" aria-label="Select document type" id="doctypeGrid">
+          <button class="doctype-chip doctype-chip--selected" data-value="photograph" type="button" aria-pressed="true">
+            <span class="doctype-chip__icon" aria-hidden="true">📷</span>
+            <span class="doctype-chip__label">Photograph</span>
+          </button>
+          <button class="doctype-chip" data-value="signature" type="button" aria-pressed="false">
+            <span class="doctype-chip__icon" aria-hidden="true">✍️</span>
+            <span class="doctype-chip__label">Signature</span>
+          </button>
+          <button class="doctype-chip" data-value="certificate" type="button" aria-pressed="false">
+            <span class="doctype-chip__icon" aria-hidden="true">📄</span>
+            <span class="doctype-chip__label">Certificate / ID</span>
+          </button>
+          <button class="doctype-chip" data-value="thumb" type="button" aria-pressed="false">
+            <span class="doctype-chip__icon" aria-hidden="true">👍</span>
+            <span class="doctype-chip__label">Thumb Impression</span>
+          </button>
+          <button class="doctype-chip" data-value="declaration" type="button" aria-pressed="false">
+            <span class="doctype-chip__icon" aria-hidden="true">📝</span>
+            <span class="doctype-chip__label">Declaration</span>
+          </button>
+          <button class="doctype-chip" data-value="other" type="button" aria-pressed="false">
+            <span class="doctype-chip__icon" aria-hidden="true">📋</span>
+            <span class="doctype-chip__label">Other</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Upload Image -->
+      <div class="step">
+        <div class="step__label">
+          <span class="step__num" aria-hidden="true">3</span>
+          <span>Upload Your Photo or Document</span>
+        </div>
+        <div
+          class="dropzone"
+          id="dropzone"
+          role="button"
+          tabindex="0"
+          aria-label="Upload image - click or drag and drop"
+          aria-describedby="dropzone-hint"
+        >
+          <div class="dropzone__idle" id="dropzoneIdle">
+            <div class="dropzone__icon" aria-hidden="true">
+              <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                <circle cx="24" cy="24" r="23" stroke="url(#dg)" stroke-width="1.5" stroke-dasharray="4 3"/>
+                <path d="M24 32V20M24 20L19 25M24 20L29 25" stroke="#a78bfa" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M16 34h16" stroke="#a78bfa" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+                <defs>
+                  <linearGradient id="dg" x1="0" y1="0" x2="48" y2="48">
+                    <stop offset="0%" stop-color="#a78bfa"/>
+                    <stop offset="100%" stop-color="#38bdf8"/>
+                  </linearGradient>
+                </defs>
+              </svg>
+            </div>
+            <p class="dropzone__primary">Drop your image here</p>
+            <p class="dropzone__secondary" id="dropzone-hint">or <span class="dropzone__link">click to browse</span> · JPG, PNG, WEBP, BMP up to 20MB</p>
+          </div>
+          <div class="dropzone__preview" id="dropzonePreview" aria-hidden="true">
+            <img id="previewThumb" class="preview-thumb" src="" alt="Uploaded image preview" />
+            <div class="preview-info">
+              <span class="preview-filename" id="previewFilename"></span>
+              <span class="preview-size" id="previewSize"></span>
+            </div>
+            <button class="preview-change" id="changeImage" aria-label="Change image">Change</button>
+          </div>
+          <input
+            type="file"
+            id="fileInput"
+            accept="image/jpeg,image/png,image/webp,image/bmp"
+            aria-hidden="true"
+            tabindex="-1"
+          />
+        </div>
+      </div>
+
+      <!-- STEP 3: Resize Button -->
+      <div class="step step--action">
+        <button
+          class="btn-resize"
+          id="resizeBtn"
+          aria-label="Resize image using AI"
+          type="button"
+        >
+          <span class="btn-resize__icon" aria-hidden="true">✨</span>
+          <span class="btn-resize__text">AI Resize</span>
+          <span class="btn-resize__arrow" aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <!-- How It Works -->
+      <div class="how-it-works" aria-label="How it works">
+        <div class="hiw-item">
+          <span class="hiw-icon" aria-hidden="true">📋</span>
+          <span>Paste specs</span>
+        </div>
+        <div class="hiw-arrow" aria-hidden="true">→</div>
+        <div class="hiw-item">
+          <span class="hiw-icon" aria-hidden="true">🤖</span>
+          <span>AI extracts</span>
+        </div>
+        <div class="hiw-arrow" aria-hidden="true">→</div>
+        <div class="hiw-item">
+          <span class="hiw-icon" aria-hidden="true">🖼️</span>
+          <span>Auto resize</span>
+        </div>
+        <div class="hiw-arrow" aria-hidden="true">→</div>
+        <div class="hiw-item">
+          <span class="hiw-icon" aria-hidden="true">⬇️</span>
+          <span>Download</span>
+        </div>
+      </div>
+
+    </div><!-- end .card -->
+
+    <!-- ══════════════════════════════════════
+         FEATURES STRIP
+    ══════════════════════════════════════ -->
+    <section class="features" aria-label="Key features">
+      <div class="feature-item">
+        <span class="feature-icon" aria-hidden="true">🆓</span>
+        <span class="feature-label">Completely Free</span>
+      </div>
+      <div class="feature-divider" aria-hidden="true"></div>
+      <div class="feature-item">
+        <span class="feature-icon" aria-hidden="true">🔒</span>
+        <span class="feature-label">No Login Needed</span>
+      </div>
+      <div class="feature-divider" aria-hidden="true"></div>
+      <div class="feature-item">
+        <span class="feature-icon" aria-hidden="true">📱</span>
+        <span class="feature-label">Mobile Friendly</span>
+      </div>
+      <div class="feature-divider" aria-hidden="true"></div>
+      <div class="feature-item">
+        <span class="feature-icon" aria-hidden="true">⚡</span>
+        <span class="feature-label">Instant Download</span>
+      </div>
+      <div class="feature-divider" aria-hidden="true"></div>
+      <div class="feature-item">
+        <span class="feature-icon" aria-hidden="true">🛡️</span>
+        <span class="feature-label">Privacy Safe</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ══════════════════════════════════════
+       LOADING OVERLAY
+  ══════════════════════════════════════ -->
+  <div class="loading-overlay" id="loadingOverlay" aria-hidden="true" role="status">
+    <div class="loading-card">
+      <div class="loading-spinner" aria-hidden="true">
+        <div class="spinner-ring spinner-ring--1"></div>
+        <div class="spinner-ring spinner-ring--2"></div>
+        <div class="spinner-ring spinner-ring--3"></div>
+        <span class="spinner-icon" aria-hidden="true">🤖</span>
+      </div>
+      <p class="loading-title">AI is analyzing your specs…</p>
+      <p class="loading-subtitle" id="loadingSubtitle">Reading form instructions</p>
+      <div class="loading-progress">
+        <div class="loading-bar" id="loadingBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       RESULT MODAL
+  ══════════════════════════════════════ -->
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal" id="resultModal">
+      <!-- Modal Header -->
+      <div class="modal__header">
+        <div class="modal__title-group">
+          <div class="modal__success-badge" aria-hidden="true">✓</div>
+          <div>
+            <h2 class="modal__title" id="modalTitle">Image Resized Successfully!</h2>
+            <p class="modal__subtitle" id="modalSpecsSummary">Loading specs…</p>
+            <p id="aiNotes" style="display:none; font-size:12px; color:var(--accent-blue); margin-top:4px; line-height:1.5;"></p>
+            <p id="modelUsed" style="font-size:10px; color:var(--text-muted); margin-top:3px;"></p>
+          </div>
+        </div>
+        <button class="modal__close" id="modalClose" aria-label="Close modal">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Image Preview -->
+      <div class="modal__preview">
+        <div class="modal__preview-frame">
+          <img id="resultImage" class="result-image" src="" alt="Resized image preview" />
+          <div class="modal__preview-badge" id="previewBadge" aria-label="Image dimensions">
+            <span id="previewDimText">–</span>
+          </div>
+        </div>
+        <div class="modal__preview-stats">
+          <div class="stat-chip">
+            <span class="stat-label">Width</span>
+            <span class="stat-value" id="statWidth">–</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Height</span>
+            <span class="stat-value" id="statHeight">–</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Size</span>
+            <span class="stat-value" id="statSize">–</span>
+          </div>
+          <div class="stat-chip">
+            <span class="stat-label">Format</span>
+            <span class="stat-value" id="statFormat">–</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Download Options -->
+      <div class="modal__options">
+        <div class="option-group">
+          <label class="option-label" for="filenameInput">
+            <span class="option-label__icon" aria-hidden="true">📝</span>
+            Custom Filename
+          </label>
+          <div class="filename-input-wrap">
+            <input
+              type="text"
+              id="filenameInput"
+              class="filename-input"
+              placeholder="e.g. passport_photo"
+              aria-label="Custom filename for downloaded file"
+              maxlength="100"
+            />
+            <span class="filename-ext" id="filenameExt">.jpg</span>
+          </div>
+        </div>
+
+        <div class="option-group">
+          <label class="option-label" for="formatSelect">
+            <span class="option-label__icon" aria-hidden="true">📄</span>
+            Output Format
+          </label>
+          <div class="format-select-wrap">
+            <select id="formatSelect" class="format-select" aria-label="Choose output file format">
+              <option value="jpg">JPG / JPEG</option>
+              <option value="png">PNG</option>
+              <option value="pdf">PDF</option>
+            </select>
+            <span class="format-select__arrow" aria-hidden="true">▾</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Download Button -->
+      <button class="btn-download" id="downloadBtn" aria-label="Download resized image" type="button">
+        <span class="btn-download__icon" aria-hidden="true">⬇</span>
+        <span>Download Image</span>
+      </button>
+
+      <!-- Resize Another -->
+      <button class="btn-again" id="resizeAgainBtn" type="button" aria-label="Resize another image">
+        ↩ Resize Another Image
+      </button>
+
+    </div>
+  </div>
+
+  <!-- ══════════════════════════════════════
+       FOOTER
+  ══════════════════════════════════════ -->
+  <footer class="footer" role="contentinfo">
+    <p class="footer__text">
+      AIresizer &copy; 2025 · Built with ❤️ for hassle-free government form submissions ·
+      <span class="footer__privacy">Your images are never stored on our servers.</span>
+    </p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

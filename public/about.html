@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Learn how AIresizer works – a free, AI-powered image resizing tool built for government and job application forms. No login needed. Paste specs, upload photo, download instantly." />
+  <meta name="keywords" content="AIresizer about, how it works, image resize for government forms, AI photo resize, passport photo resize free" />
+  <meta name="author" content="AIresizer" />
+  <meta property="og:title" content="About AIresizer – How It Works" />
+  <meta property="og:description" content="AIresizer uses Google Gemini AI to read your form's photo requirements and automatically resize your image — free, instant, no login." />
+  <meta property="og:type" content="website" />
+  <title>About AIresizer – How It Works & Why It Was Built</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Prevent flash of wrong theme -->
+  <script>
+    (function() {
+      const saved = localStorage.getItem('airesizer-theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      const theme = saved || (prefersDark ? 'dark' : 'light');
+      if (theme === 'light') document.documentElement.setAttribute('data-theme', 'light');
+    })();
+  </script>
+  <style>
+    /* ── ABOUT PAGE SPECIFIC STYLES ─────────────────────────── */
+
+    .about-main {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: var(--space-lg) var(--space-md) var(--space-xl);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xl);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* ── ABOUT HERO ─────────────────────────────────────────── */
+    .about-hero {
+      text-align: center;
+      padding: var(--space-md) 0 0;
+    }
+
+    .about-hero__tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--primary-light);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-bottom: var(--space-md);
+    }
+
+    .about-hero__title {
+      font-size: clamp(30px, 6vw, 52px);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -1.5px;
+      color: var(--text-primary);
+      margin-bottom: var(--space-md);
+    }
+
+    .about-hero__subtitle {
+      font-size: clamp(15px, 2.5vw, 18px);
+      color: var(--text-secondary);
+      max-width: 580px;
+      margin: 0 auto;
+      line-height: 1.75;
+    }
+
+    .about-hero__cta {
+      margin-top: var(--space-lg);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+
+    .btn-primary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      background: linear-gradient(135deg, var(--primary), hsl(280,70%,55%), var(--accent-blue));
+      background-size: 200% auto;
+      border-radius: var(--radius-md);
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: -0.2px;
+      transition: all 0.3s var(--ease-smooth);
+      box-shadow: 0 4px 24px hsla(262,83%,68%,0.35);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, hsla(255,255%,255%,0.15), transparent 60%);
+    }
+
+    .btn-primary-link:hover {
+      background-position: right center;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 40px hsla(262,83%,68%,0.5);
+    }
+
+    .btn-secondary-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 24px;
+      background: hsla(240,15%,14%,0.7);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-md);
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      transition: all 0.25s var(--ease-smooth);
+    }
+
+    .btn-secondary-link:hover {
+      border-color: hsla(262,83%,68%,0.4);
+      color: var(--primary-light);
+      background: hsla(262,83%,68%,0.08);
+    }
+
+    /* ── PURPOSE SECTION ────────────────────────────────────── */
+    .purpose-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl) var(--space-lg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: var(--shadow-md), var(--shadow-glow);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--primary-light);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 4px;
+    }
+
+    .eyebrow-line {
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, var(--primary), transparent);
+    }
+
+    .purpose-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    @media (max-width: 560px) {
+      .purpose-grid { grid-template-columns: 1fr; }
+    }
+
+    .purpose-card {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: var(--space-md) var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      transition: all 0.25s var(--ease-smooth);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .purpose-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      border-radius: var(--radius-full);
+    }
+
+    .purpose-card--purple::before {
+      background: linear-gradient(90deg, var(--primary), var(--accent-blue));
+    }
+    .purpose-card--blue::before {
+      background: linear-gradient(90deg, var(--accent-blue), var(--accent-pink));
+    }
+    .purpose-card--pink::before {
+      background: linear-gradient(90deg, var(--accent-pink), var(--primary));
+    }
+    .purpose-card--green::before {
+      background: linear-gradient(90deg, var(--accent-green), var(--accent-blue));
+    }
+
+    .purpose-card:hover {
+      border-color: hsla(262,83%,68%,0.3);
+      background: hsla(240,15%,16%,0.8);
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .purpose-card__icon {
+      font-size: 28px;
+      line-height: 1;
+    }
+
+    .purpose-card__title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .purpose-card__desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      line-height: 1.65;
+    }
+
+    /* ── HOW IT WORKS SECTION ───────────────────────────────── */
+    .how-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .section-title {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.8px;
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .step-item {
+      display: flex;
+      gap: var(--space-md);
+      position: relative;
+      padding-bottom: var(--space-lg);
+    }
+
+    .step-item:last-child { padding-bottom: 0; }
+
+    .step-item__left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .step-item__num {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+
+    .step-item:nth-child(1) .step-item__num {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 0 20px hsla(262,83%,68%,0.4);
+    }
+    .step-item:nth-child(2) .step-item__num {
+      background: linear-gradient(135deg, var(--accent-blue), hsl(210,80%,45%));
+      color: white;
+      box-shadow: 0 0 20px hsla(199,89%,60%,0.4);
+    }
+    .step-item:nth-child(3) .step-item__num {
+      background: linear-gradient(135deg, var(--accent-pink), hsl(320,75%,50%));
+      color: white;
+      box-shadow: 0 0 20px hsla(330,81%,68%,0.4);
+    }
+    .step-item:nth-child(4) .step-item__num {
+      background: linear-gradient(135deg, hsl(280,70%,58%), var(--primary-dark));
+      color: white;
+      box-shadow: 0 0 20px hsla(280,70%,58%,0.4);
+    }
+    .step-item:nth-child(5) .step-item__num {
+      background: linear-gradient(135deg, var(--accent-green), hsl(160,60%,40%));
+      color: white;
+      box-shadow: 0 0 20px hsla(158,64%,52%,0.4);
+    }
+
+    .step-item__connector {
+      flex: 1;
+      width: 2px;
+      background: linear-gradient(180deg, var(--border) 0%, transparent 100%);
+      margin-top: 6px;
+    }
+
+    .step-item:last-child .step-item__connector { display: none; }
+
+    .step-item__body {
+      padding-top: 8px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .step-item__title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+      letter-spacing: -0.3px;
+    }
+
+    .step-item__desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .step-item__desc strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    .step-item__example {
+      margin-top: var(--space-sm);
+      padding: var(--space-sm) var(--space-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      color: var(--primary-light);
+      font-style: italic;
+      line-height: 1.5;
+      position: relative;
+    }
+
+    .step-item__example::before {
+      content: '"';
+      font-size: 20px;
+      color: var(--primary);
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-style: normal;
+      opacity: 0.5;
+    }
+
+    /* ── WHO IS IT FOR ──────────────────────────────────────── */
+    .audience-section {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: var(--space-xl) var(--space-lg);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      box-shadow: var(--shadow-md);
+    }
+
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-lg);
+    }
+
+    .audience-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      text-align: center;
+      transition: all 0.25s var(--ease-smooth);
+    }
+
+    .audience-chip:hover {
+      border-color: hsla(262,83%,68%,0.35);
+      background: hsla(262,83%,68%,0.07);
+      transform: translateY(-2px);
+    }
+
+    .audience-chip__icon { font-size: 30px; }
+
+    .audience-chip__label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    .audience-chip__sub {
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ── PRIVACY BANNER ─────────────────────────────────────── */
+    .privacy-banner {
+      background: linear-gradient(135deg, hsla(158,64%,52%,0.1), hsla(199,89%,60%,0.08));
+      border: 1px solid hsla(158,64%,52%,0.25);
+      border-radius: var(--radius-lg);
+      padding: var(--space-lg);
+      display: flex;
+      gap: var(--space-md);
+      align-items: flex-start;
+    }
+
+    .privacy-banner__icon {
+      font-size: 32px;
+      flex-shrink: 0;
+    }
+
+    .privacy-banner__title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent-green);
+      margin-bottom: 6px;
+    }
+
+    .privacy-banner__text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+    }
+
+    .privacy-banner__text strong {
+      color: var(--text-primary);
+      font-weight: 600;
+    }
+
+    /* ── BOTTOM CTA ─────────────────────────────────────────── */
+    .bottom-cta {
+      text-align: center;
+      padding: var(--space-lg) 0 0;
+    }
+
+    .bottom-cta__title {
+      font-size: clamp(22px, 4vw, 32px);
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.8px;
+      margin-bottom: var(--space-sm);
+    }
+
+    .bottom-cta__sub {
+      font-size: 15px;
+      color: var(--text-secondary);
+      margin-bottom: var(--space-lg);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BACKGROUND MESH -->
+  <div class="bg-mesh" aria-hidden="true">
+    <div class="mesh-orb mesh-orb--1"></div>
+    <div class="mesh-orb mesh-orb--2"></div>
+    <div class="mesh-orb mesh-orb--3"></div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="header" role="banner">
+    <div class="header__inner">
+      <a href="/" class="logo" aria-label="AIresizer – Go to home">
+        <div class="logo__icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+            <rect x="2" y="2" width="10" height="10" rx="2" fill="url(#g1)"/>
+            <rect x="16" y="2" width="10" height="10" rx="2" fill="url(#g2)" opacity="0.7"/>
+            <rect x="2" y="16" width="10" height="10" rx="2" fill="url(#g3)" opacity="0.7"/>
+            <rect x="16" y="16" width="10" height="10" rx="2" fill="url(#g1)" opacity="0.4"/>
+            <defs>
+              <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#a78bfa"/>
+                <stop offset="100%" stop-color="#7c3aed"/>
+              </linearGradient>
+              <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#38bdf8"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+              <linearGradient id="g3" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f472b6"/>
+                <stop offset="100%" stop-color="#db2777"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <span class="logo__text">AI<span class="logo__accent">resizer</span></span>
+      </a>
+      <div class="header__badge">
+        <a href="/" class="badge badge--free" style="text-decoration:none; cursor:pointer;">← Back to App</a>
+        <span class="badge badge--noLogin">About</span>
+        <button
+          class="theme-toggle"
+          id="themeToggle"
+          aria-label="Toggle dark and light mode"
+          title="Toggle theme"
+        >
+          <div class="theme-toggle__thumb">
+            <span class="theme-toggle__icon-moon" aria-hidden="true">🌙</span>
+            <span class="theme-toggle__icon-sun"  aria-hidden="true">☀️</span>
+          </div>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="about-main" id="main-content">
+
+    <!-- ── HERO ─────────────────────────────────────────────── -->
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="about-hero__tag">
+        <span class="tag-dot" aria-hidden="true"></span>
+        About AIresizer
+      </div>
+      <h1 class="about-hero__title" id="about-title">
+        Built for Real People<br/>
+        Filling <span class="gradient-text">Real Forms</span>
+      </h1>
+      <p class="about-hero__subtitle">
+        AIresizer is a free, intelligent tool that removes the frustration of resizing photos for
+        government applications, job portals, and official document submissions — in seconds, from any device.
+      </p>
+      <div class="about-hero__cta">
+        <a href="/" class="btn-primary-link" aria-label="Try AIresizer now">
+          <span aria-hidden="true">✨</span> Try it Free Now
+        </a>
+        <a href="#how-it-works" class="btn-secondary-link" aria-label="Learn how AIresizer works">
+          <span aria-hidden="true">↓</span> See How It Works
+        </a>
+      </div>
+    </section>
+
+    <!-- ── PURPOSE CARDS ─────────────────────────────────────── -->
+    <section class="purpose-section" aria-labelledby="purpose-title">
+      <div>
+        <div class="section-eyebrow">
+          <span>The Problem We Solve</span>
+          <div class="eyebrow-line" aria-hidden="true"></div>
+        </div>
+        <h2 class="section-title" id="purpose-title">Why AIresizer Exists</h2>
+        <p style="font-size:15px; color:var(--text-secondary); margin-top:10px; line-height:1.7;">
+          Government and job application portals often demand very specific photo requirements —
+          exact pixel dimensions, strict file sizes, precise formats. Understanding those specs
+          and resizing manually can be confusing, time-consuming, and error-prone, especially on a phone.
+          AIresizer solves this entirely.
+        </p>
+      </div>
+      <div class="purpose-grid">
+        <div class="purpose-card purpose-card--purple" role="article">
+          <div class="purpose-card__icon" aria-hidden="true">😰</div>
+          <div class="purpose-card__title">No More Confusing Specs</div>
+          <p class="purpose-card__desc">
+            Stop trying to understand what "413×531 pixels, max 50KB, JPEG" means manually.
+            Just paste the text — AI reads it for you.
+          </p>
+        </div>
+        <div class="purpose-card purpose-card--blue" role="article">
+          <div class="purpose-card__icon" aria-hidden="true">📱</div>
+          <div class="purpose-card__title">Works on Any Device</div>
+          <p class="purpose-card__desc">
+            Fully mobile-responsive. Apply from your phone on the go — no desktop or
+            special software required.
+          </p>
+        </div>
+        <div class="purpose-card purpose-card--pink" role="article">
+          <div class="purpose-card__icon" aria-hidden="true">⚡</div>
+          <div class="purpose-card__title">Instant, Not Hours</div>
+          <p class="purpose-card__desc">
+            What used to take Photoshop, trial-and-error, and multiple uploads now takes
+            under 10 seconds from start to download.
+          </p>
+        </div>
+        <div class="purpose-card purpose-card--green" role="article">
+          <div class="purpose-card__icon" aria-hidden="true">🆓</div>
+          <div class="purpose-card__title">Always Free, Always Open</div>
+          <p class="purpose-card__desc">
+            No account, no subscription, no payment. AIresizer is a public utility built
+            for everyone — especially first-time applicants.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── HOW IT WORKS ───────────────────────────────────────── -->
+    <section class="how-section" id="how-it-works" aria-labelledby="how-title">
+      <div>
+        <div class="section-eyebrow">
+          <span>Step by Step</span>
+          <div class="eyebrow-line" aria-hidden="true"></div>
+        </div>
+        <h2 class="section-title" id="how-title">How AIresizer Works</h2>
+        <p style="font-size:15px; color:var(--text-secondary); margin-top:10px; line-height:1.7;">
+          The entire process is designed to be as simple as copy → paste → click.
+        </p>
+      </div>
+
+      <ol class="steps-list" aria-label="Step by step process">
+        <li class="step-item">
+          <div class="step-item__left" aria-hidden="true">
+            <div class="step-item__num">1</div>
+            <div class="step-item__connector"></div>
+          </div>
+          <div class="step-item__body">
+            <h3 class="step-item__title">Find and Copy the Photo Instructions</h3>
+            <p class="step-item__desc">
+              Go to the government or job application portal. Find the section that describes what your
+              photo must look like — things like dimensions, file size limits, and file format.
+              <strong>Select that text and copy it.</strong> You don't need to understand it.
+            </p>
+            <div class="step-item__example" aria-label="Example text">
+              Photo dimensions: 35mm × 45mm. File size: 10KB–100KB. Format: JPEG only.
+            </div>
+          </div>
+        </li>
+
+        <li class="step-item">
+          <div class="step-item__left" aria-hidden="true">
+            <div class="step-item__num">2</div>
+            <div class="step-item__connector"></div>
+          </div>
+          <div class="step-item__body">
+            <h3 class="step-item__title">Paste the Instructions into AIresizer</h3>
+            <p class="step-item__desc">
+              Open AIresizer and paste the copied text directly into the large text box.
+              That's it — <strong>no editing, no formatting needed.</strong> Our AI will decode
+              the requirements automatically, even if the text is long, messy, or written in official language.
+            </p>
+          </div>
+        </li>
+
+        <li class="step-item">
+          <div class="step-item__left" aria-hidden="true">
+            <div class="step-item__num">3</div>
+            <div class="step-item__connector"></div>
+          </div>
+          <div class="step-item__body">
+            <h3 class="step-item__title">Upload Your Original Photo</h3>
+            <p class="step-item__desc">
+              Click the upload area or drag your photo into it. Upload your
+              <strong>original high-quality image</strong> — the bigger and clearer, the better.
+              AIresizer supports JPG, PNG, WEBP, and BMP up to 20MB.
+            </p>
+          </div>
+        </li>
+
+        <li class="step-item">
+          <div class="step-item__left" aria-hidden="true">
+            <div class="step-item__num">4</div>
+            <div class="step-item__connector"></div>
+          </div>
+          <div class="step-item__body">
+            <h3 class="step-item__title">Click "AI Resize" — and Wait 5 Seconds</h3>
+            <p class="step-item__desc">
+              Our backend sends your pasted text to <strong>Google Gemini AI</strong>, which reads and
+              extracts the exact requirements: width, height, maximum file size, and format.
+              It then uses a professional image processing engine to precisely crop, resize,
+              and compress your photo to meet those exact numbers — without losing clarity.
+            </p>
+            <p class="step-item__desc" style="margin-top:8px;">
+              If your pasted text doesn't contain any valid photo specifications, the AI
+              immediately warns you with a clear message so you know what to fix.
+            </p>
+          </div>
+        </li>
+
+        <li class="step-item">
+          <div class="step-item__left" aria-hidden="true">
+            <div class="step-item__num">5</div>
+            <div class="step-item__connector"></div>
+          </div>
+          <div class="step-item__body">
+            <h3 class="step-item__title">Preview, Name It, and Download</h3>
+            <p class="step-item__desc">
+              A popup appears showing your resized photo along with a summary of its final
+              dimensions and file size. You can:
+            </p>
+            <ul style="margin-top:10px; display:flex; flex-direction:column; gap:6px; padding-left:0; list-style:none;">
+              <li style="font-size:14px; color:var(--text-secondary); display:flex; gap:8px;">
+                <span style="color:var(--primary);">→</span>
+                <span>Type a <strong style="color:var(--text-primary);">custom filename</strong> (as required by the portal)</span>
+              </li>
+              <li style="font-size:14px; color:var(--text-secondary); display:flex; gap:8px;">
+                <span style="color:var(--primary);">→</span>
+                <span>Choose your output format: <strong style="color:var(--text-primary);">JPG, PNG, or PDF</strong></span>
+              </li>
+              <li style="font-size:14px; color:var(--text-secondary); display:flex; gap:8px;">
+                <span style="color:var(--primary);">→</span>
+                <span>Click <strong style="color:var(--text-primary);">Download</strong> — the file saves instantly to your device</span>
+              </li>
+            </ul>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <!-- ── WHO IS IT FOR ──────────────────────────────────────── -->
+    <section class="audience-section" aria-labelledby="audience-title">
+      <div class="section-eyebrow">
+        <span>Our Users</span>
+        <div class="eyebrow-line" aria-hidden="true"></div>
+      </div>
+      <h2 class="section-title" id="audience-title">Who Uses AIresizer?</h2>
+      <p style="font-size:15px; color:var(--text-secondary); margin-top:10px; line-height:1.7;">
+        Anyone who needs to submit a photo with exact official specifications — from students applying
+        for college to professionals filing government documents.
+      </p>
+      <div class="audience-grid" role="list">
+        <div class="audience-chip" role="listitem">
+          <div class="audience-chip__icon" aria-hidden="true">🪪</div>
+          <div class="audience-chip__label">Passport Applicants</div>
+          <div class="audience-chip__sub">Exact size & background required</div>
+        </div>
+        <div class="audience-chip" role="listitem">
+          <div class="audience-chip__icon" aria-hidden="true">🎓</div>
+          <div class="audience-chip__label">Students</div>
+          <div class="audience-chip__sub">University & scholarship portals</div>
+        </div>
+        <div class="audience-chip" role="listitem">
+          <div class="audience-chip__icon" aria-hidden="true">💼</div>
+          <div class="audience-chip__label">Job Seekers</div>
+          <div class="audience-chip__sub">HR portals with strict requirements</div>
+        </div>
+        <div class="audience-chip" role="listitem">
+          <div class="audience-chip__icon" aria-hidden="true">🏛️</div>
+          <div class="audience-chip__label">Govt. Forms</div>
+          <div class="audience-chip__sub">ID cards, visas, licenses</div>
+        </div>
+        <div class="audience-chip" role="listitem">
+          <div class="audience-chip__icon" aria-hidden="true">🏥</div>
+          <div class="audience-chip__label">Healthcare</div>
+          <div class="audience-chip__sub">Medical registration portals</div>
+        </div>
+        <div class="audience-chip" role="listitem">
+          <div class="audience-chip__icon" aria-hidden="true">🌍</div>
+          <div class="audience-chip__label">Everyone Else</div>
+          <div class="audience-chip__sub">Any form with a photo spec</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── PRIVACY ─────────────────────────────────────────────── -->
+    <section class="privacy-banner" aria-labelledby="privacy-title">
+      <div class="privacy-banner__icon" aria-hidden="true">🔒</div>
+      <div>
+        <h2 class="privacy-banner__title" id="privacy-title">Your Privacy is Our Priority</h2>
+        <p class="privacy-banner__text">
+          AIresizer processes your images entirely on our server in real-time and
+          <strong>never stores, saves, or shares your photos</strong>. Once the resized image is
+          sent back to your browser, it is immediately discarded from our server.
+          No accounts. No tracking. No data collection. Your photo goes in — only the resized version comes back out.
+        </p>
+      </div>
+    </section>
+
+    <!-- ── BOTTOM CTA ─────────────────────────────────────────── -->
+    <section class="bottom-cta" aria-labelledby="cta-title">
+      <h2 class="bottom-cta__title" id="cta-title">Ready to resize your photo?</h2>
+      <p class="bottom-cta__sub">Free, instant, no login — just paste, upload, and download.</p>
+      <a href="/" class="btn-primary-link" style="display:inline-flex; font-size:17px; padding:16px 36px;" aria-label="Start using AIresizer">
+        <span aria-hidden="true">✨</span> Start Resizing Now
+      </a>
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer" role="contentinfo">
+    <p class="footer__text">
+      AIresizer &copy; 2025 · Built with ❤️ for hassle-free government form submissions ·
+      <span class="footer__privacy">Your images are never stored on our servers.</span>
+    </p>
+  </footer>
+
+</body>
+</html>
